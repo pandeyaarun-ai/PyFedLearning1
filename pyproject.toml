@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cross-silo-federated-learning"
+version = "0.1.0"
+description = "Cross-silo federated learning simulation with differential privacy and encrypted model updates."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+  { name = "Cloud Agent" }
+]
+dependencies = [
+  "numpy",
+  "cryptography",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest",
+]
+
+[project.scripts]
+cross-silo-fl = "cross_silo_fl.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
